@@ -1,0 +1,538 @@
+<mxfile host="app.diagrams.net" agent="RDISE-Logical-Schema-Generator">
+  <diagram id="RDISE_Logical_Phase2" name="RDISE Logical Schema (Phase 2)">
+    <mxGraphModel dx="3464" dy="2189" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4300" pageHeight="2800" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="T_RES" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="researcher" vertex="1">
+          <mxGeometry height="122" width="350" x="2399" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T_RES_cols" parent="T_RES" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; researcher_id&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; first_name&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; last_name&lt;br&gt;&lt;b&gt;[&lt;/b&gt;&lt;code dir=&quot;ltr&quot;&gt;&lt;b&gt;UNQ&lt;/b&gt;&lt;/code&gt;&lt;b&gt;, NN]&lt;/b&gt; org_email" vertex="1">
+          <mxGeometry height="92" width="350" x="1" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_MEMB" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#e0e7ff;strokeColor=#4338ca;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="team_membership" vertex="1">
+          <mxGeometry height="122" width="350" x="3040" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T_MEMB_cols" parent="T_MEMB" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; team_id → research_team(team_id)&lt;br&gt;&lt;b&gt;[PK, FK]&lt;/b&gt; researcher_id → researcher(researcher_id)&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; team_role&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; start_date" vertex="1">
+          <mxGeometry height="92" width="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_TEAM" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="research_team" vertex="1">
+          <mxGeometry height="104" width="260" x="3640" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T_TEAM_cols" parent="T_TEAM" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; team_id&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; team_name&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; activity_field" vertex="1">
+          <mxGeometry height="74" width="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_RES_PH" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ffedd5;strokeColor=#c2410c;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="researcher_phone" vertex="1">
+          <mxGeometry height="86" width="340" x="1800" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="T_RES_PH_cols" parent="T_RES_PH" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; researcher_id → researcher(researcher_id)&lt;br&gt;&lt;b&gt;[PK]&lt;/b&gt; phone_number" vertex="1">
+          <mxGeometry height="56" width="340" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_DS" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="dataset" vertex="1">
+          <mxGeometry height="140" width="340" x="1800" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="T_DS_cols" parent="T_DS" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; dataset_id&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; dataset_name&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; content_type&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; dataset_desc&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; responsible_id → researcher(researcher_id)" vertex="1">
+          <mxGeometry height="110" width="340" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PROJ" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="research_project" vertex="1">
+          <mxGeometry height="176" width="350" x="3040" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PROJ_cols" parent="T_PROJ" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; project_id&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; title&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; goal&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; start_date&lt;br&gt;&amp;nbsp;planned_end_date&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; team_id → research_team(team_id)&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; scientific_lead_id → researcher(researcher_id)" vertex="1">
+          <mxGeometry height="146" width="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_DSV" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ffedd5;strokeColor=#c2410c;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="dataset_version" vertex="1">
+          <mxGeometry height="140" width="340" x="1800" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="T_DSV_cols" parent="T_DSV" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; dataset_id → dataset(dataset_id)&lt;br&gt;&lt;b&gt;[PK]&lt;/b&gt; version_number&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; recorded_at&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; record_count&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; files_path" vertex="1">
+          <mxGeometry height="110" width="340" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SAMP" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="research_sample" vertex="1">
+          <mxGeometry height="122" width="350" x="3040" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SAMP_cols" parent="T_SAMP" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; sample_id&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; sample_name&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; usage_desc&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; project_id → research_project(project_id)" vertex="1">
+          <mxGeometry height="92" width="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SSW" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ffedd5;strokeColor=#c2410c;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="sample_sw_aspect" vertex="1">
+          <mxGeometry height="86" width="340" x="3720" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SSW_cols" parent="T_SSW" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; sample_id → research_sample(sample_id)&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; repo_url" vertex="1">
+          <mxGeometry height="56" width="340" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SHW" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ffedd5;strokeColor=#c2410c;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="sample_hw_aspect" vertex="1">
+          <mxGeometry height="104" width="340" x="3720" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SHW_cols" parent="T_SHW" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; sample_id → research_sample(sample_id)&lt;br&gt;&lt;b&gt;[&lt;/b&gt;&lt;code dir=&quot;ltr&quot;&gt;&lt;b&gt;UNQ&lt;/b&gt;&lt;/code&gt;&lt;b&gt;, NN]&lt;/b&gt; hw_unit_id&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; hw_unit_desc" vertex="1">
+          <mxGeometry height="74" width="340" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_TM" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="test_method" vertex="1">
+          <mxGeometry height="158" width="440" x="1160" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="T_TM_cols" parent="T_TM" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; method_id&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; method_title&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; tested_aspect&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; instructions&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; (input_dataset_id, input_ds_version_number)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;→ dataset_version(dataset_id, version_number)" vertex="1">
+          <mxGeometry height="128" width="440" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SVER" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ffedd5;strokeColor=#c2410c;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="sample_version" vertex="1">
+          <mxGeometry height="158" width="350" x="3040" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SVER_cols" parent="T_SVER" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; sample_id → research_sample(sample_id)&lt;br&gt;&lt;b&gt;[PK]&lt;/b&gt; version_number&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; recorded_at&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; package_url&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; change_summary&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; creator_id → researcher(researcher_id)" vertex="1">
+          <mxGeometry height="128" width="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VSW" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ffedd5;strokeColor=#c2410c;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="version_sw_spec" vertex="1">
+          <mxGeometry height="158" width="360" x="3720" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VSW_cols" parent="T_VSW" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; (sample_id, version_number)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;→ sample_version(sample_id, version_number)&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; primary_lang&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; build_run_tool&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; os_name&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; target_arch" vertex="1">
+          <mxGeometry height="128" width="360" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VHW" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ffedd5;strokeColor=#c2410c;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="version_hw_spec" vertex="1">
+          <mxGeometry height="104" width="360" x="3720" y="1370" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VHW_cols" parent="T_VHW" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; (sample_id, version_number)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;→ sample_version(sample_id, version_number)&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; hw_config" vertex="1">
+          <mxGeometry height="74" width="360" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_MET" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="metric" vertex="1">
+          <mxGeometry height="140" width="260" x="260" y="1540" as="geometry" />
+        </mxCell>
+        <mxCell id="T_MET_cols" parent="T_MET" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; metric_id&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; metric_name&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; unit&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; numeric_type&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; allowed_domain" vertex="1">
+          <mxGeometry height="110" width="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_MMET" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#e0e7ff;strokeColor=#4338ca;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="method_metric" vertex="1">
+          <mxGeometry height="140" width="330" x="760" y="1540" as="geometry" />
+        </mxCell>
+        <mxCell id="T_MMET_cols" parent="T_MMET" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; method_id → test_method(method_id)&lt;br&gt;&lt;b&gt;[PK, FK]&lt;/b&gt; metric_id → metric(metric_id)&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; is_required&lt;br&gt;min_pass&lt;br&gt;&amp;nbsp;max_pass" vertex="1">
+          <mxGeometry height="110" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VTM" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#e0e7ff;strokeColor=#4338ca;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="version_test_method" vertex="1">
+          <mxGeometry height="104" width="370" x="1800" y="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VTM_cols" parent="T_VTM" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; (sample_id, version_number)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;→ sample_version(sample_id, version_number)&lt;br&gt;&lt;b&gt;[PK, FK]&lt;/b&gt; method_id → test_method(method_id)" vertex="1">
+          <mxGeometry height="74" width="370" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_EXEC" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="test_execution" vertex="1">
+          <mxGeometry height="194" width="440" x="1765" y="1860" as="geometry" />
+        </mxCell>
+        <mxCell id="T_EXEC_cols" parent="T_EXEC" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; execution_id&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; (sample_id, version_number, method_id)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;→ version_test_method(sample_id, version_number, method_id)&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; executor_id → researcher(researcher_id)&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; started_at&lt;br&gt;&amp;nbsp;ended_at&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; exec_status&lt;br&gt;&amp;nbsp;notes" vertex="1">
+          <mxGeometry height="164" width="440" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_MEAS" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#e0e7ff;strokeColor=#4338ca;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="execution_measurement" vertex="1">
+          <mxGeometry height="104" width="350" x="1000" y="2240" as="geometry" />
+        </mxCell>
+        <mxCell id="T_MEAS_cols" parent="T_MEAS" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; execution_id → test_execution(execution_id)&lt;br&gt;&lt;b&gt;[PK, FK]&lt;/b&gt; metric_id → metric(metric_id)&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; measured_value" vertex="1">
+          <mxGeometry height="74" width="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_EQ" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="lab_equipment" vertex="1">
+          <mxGeometry height="122" width="260" x="260" y="2480" as="geometry" />
+        </mxCell>
+        <mxCell id="T_EQ_cols" parent="T_EQ" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; equipment_id&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; equipment_name&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; equipment_type&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; location" vertex="1">
+          <mxGeometry height="92" width="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_EXEQ" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#e0e7ff;strokeColor=#4338ca;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="execution_equipment" vertex="1">
+          <mxGeometry height="86" width="350" x="1000" y="2500" as="geometry" />
+        </mxCell>
+        <mxCell id="T_EXEQ_cols" parent="T_EXEQ" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; execution_id → test_execution(execution_id)&lt;br&gt;&lt;b&gt;[PK, FK]&lt;/b&gt; equipment_id → lab_equipment(equipment_id)" vertex="1">
+          <mxGeometry height="56" width="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_REVE" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#e0e7ff;strokeColor=#4338ca;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="review_evidence" vertex="1">
+          <mxGeometry height="86" width="350" x="1810" y="2280" as="geometry" />
+        </mxCell>
+        <mxCell id="T_REVE_cols" parent="T_REVE" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK, FK]&lt;/b&gt; review_id → review(review_id)&lt;br&gt;&lt;b&gt;[PK, FK]&lt;/b&gt; execution_id → test_execution(execution_id)" vertex="1">
+          <mxGeometry height="56" width="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_REV" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="review" vertex="1">
+          <mxGeometry height="176" width="370" x="2860" y="2120" as="geometry" />
+        </mxCell>
+        <mxCell id="T_REV_cols" parent="T_REV" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; review_id&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; (sample_id, version_number)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;→ sample_version(sample_id, version_number)&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; reviewer_id → researcher(researcher_id)&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; reviewed_at&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; decision_result&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; reviewer_note" vertex="1">
+          <mxGeometry height="146" width="370" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_ISS" parent="1" style="swimlane;html=1;startSize=30;whiteSpace=wrap;align=center;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0f172a;rounded=0;" value="issue_report" vertex="1">
+          <mxGeometry height="302" width="440" x="3520" y="2000" as="geometry" />
+        </mxCell>
+        <mxCell id="T_ISS_cols" parent="T_ISS" style="text;html=1;align=left;verticalAlign=top;spacing=7;spacingLeft=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;strokeColor=none;" value="&lt;b&gt;[PK]&lt;/b&gt; issue_id&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; (sample_id, version_number)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;→ sample_version(sample_id, version_number)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; (sample_id, fix_version_number)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;→ sample_version(sample_id, version_number)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; execution_id → test_execution(execution_id)&lt;br&gt;&lt;b&gt;[FK, NN]&lt;/b&gt; reporter_id → researcher(researcher_id)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; closer_id → researcher(researcher_id)&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; issue_title&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; issue_desc&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; reported_at&lt;br&gt;&lt;b&gt;[NN]&lt;/b&gt; issue_status&lt;br&gt;&amp;nbsp;closed_at&lt;br&gt;&amp;nbsp;closing_note" vertex="1">
+          <mxGeometry height="272" width="440" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_01" edge="1" parent="1" source="T_RES_PH" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=1.0;exitY=0.4884;exitDx=0;exitDy=0;entryX=0.0;entryY=0.4918;entryDx=0;entryDy=0;" target="T_RES" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_01_mid_lbl" connectable="0" parent="rel_01" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="belongs to ▸" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_02" edge="1" parent="1" source="T_MEMB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.4918;exitDx=0;exitDy=0;entryX=1.0;entryY=0.4918;entryDx=0;entryDy=0;" target="T_RES" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_02_mid_lbl" connectable="0" parent="rel_02" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ member" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_03" edge="1" parent="1" source="T_MEMB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=1.0;exitY=0.4262;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="T_TEAM" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_03_mid_lbl" connectable="0" parent="rel_03" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="in team ▸" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_04" edge="1" parent="1" source="T_PROJ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" target="T_TEAM" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3770" y="508" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_04_mid_lbl" connectable="0" parent="rel_04" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="responsible team ▴" vertex="1">
+          <mxGeometry relative="1" x="0.53977" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_05" edge="1" parent="1" source="T_PROJ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.45;exitDx=0;exitDy=0;entryX=0.9;entryY=1.0;entryDx=0;entryDy=0;" target="T_RES" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2715" y="499.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_05_mid_lbl" connectable="0" parent="rel_05" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ scientific lead" vertex="1">
+          <mxGeometry relative="1" x="-0.47766" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_06" edge="1" parent="1" source="T_DS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.8197;entryDx=0;entryDy=0;" target="T_RES" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2280" y="490" />
+              <mxPoint x="2280" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_06_mid_lbl" connectable="0" parent="rel_06" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="managed by ▴" vertex="1">
+          <mxGeometry relative="1" x="0.01333" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_07" edge="1" parent="1" source="T_DSV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" target="T_DS" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_07_mid_lbl" connectable="0" parent="rel_07" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="version of ▴" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_08" edge="1" parent="1" source="T_SAMP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" target="T_PROJ" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_08_mid_lbl" connectable="0" parent="rel_08" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="belongs to ▴" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_09" edge="1" parent="1" source="T_SSW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.28;entryDx=0;entryDy=0;" target="T_SAMP" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3555" y="753" />
+              <mxPoint x="3555" y="834.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_09_mid_lbl" connectable="0" parent="rel_09" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ IS-A (SW)" vertex="1">
+          <mxGeometry relative="1" x="-0.55857" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_10" edge="1" parent="1" source="T_SHW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.76;entryDx=0;entryDy=0;" target="T_SAMP" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3555" y="962" />
+              <mxPoint x="3555" y="892.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_10_mid_lbl" connectable="0" parent="rel_10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ IS-A (HW)" vertex="1">
+          <mxGeometry relative="1" x="-0.54543" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_11" edge="1" parent="1" source="T_SVER" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" target="T_SAMP" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_11_mid_lbl" connectable="0" parent="rel_11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="version of ▴" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_12" edge="1" parent="1" source="T_SVER" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.35;exitDx=0;exitDy=0;entryX=0.74;entryY=1.0;entryDx=0;entryDy=0;" target="T_RES" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2659" y="1215.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_12_mid_lbl" connectable="0" parent="rel_12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ created by" vertex="1">
+          <mxGeometry relative="1" x="-0.71581" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_13" edge="1" parent="1" source="T_VSW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.42;exitDx=0;exitDy=0;entryX=1.0;entryY=0.28;entryDx=0;entryDy=0;" target="T_SVER" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3555" y="1166.4" />
+              <mxPoint x="3555" y="1204.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_13_mid_lbl" connectable="0" parent="rel_13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ IS-A (SW)" vertex="1">
+          <mxGeometry relative="1" x="-0.50663" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_14" edge="1" parent="1" source="T_VHW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.78;entryDx=0;entryDy=0;" target="T_SVER" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3555" y="1422" />
+              <mxPoint x="3555" y="1283.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_14_mid_lbl" connectable="0" parent="rel_14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ IS-A (HW)" vertex="1">
+          <mxGeometry relative="1" x="-0.61281" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_15" edge="1" parent="1" source="T_TM" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="T_DSV" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_15_mid_lbl" connectable="0" parent="rel_15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="input data ▸" vertex="1">
+          <mxGeometry relative="1" x="0.40845" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_16" edge="1" parent="1" source="T_MMET" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" target="T_MET" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_16_mid_lbl" connectable="0" parent="rel_16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ measures" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_17" edge="1" parent="1" source="T_MMET" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.0;entryY=0.55;entryDx=0;entryDy=0;" target="T_TM" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="925" y="1226.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_17_mid_lbl" connectable="0" parent="rel_17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="defined for ▴" vertex="1">
+          <mxGeometry relative="1" x="-0.4059" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_18" edge="1" parent="1" source="T_VTM" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.72;entryY=1.0;entryDx=0;entryDy=0;" target="T_TM" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1476.8" y="1572" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_18_mid_lbl" connectable="0" parent="rel_18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ uses method" vertex="1">
+          <mxGeometry relative="1" x="-0.43716" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_19" edge="1" parent="1" source="T_VTM" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.8;entryDx=0;entryDy=0;" target="T_SVER" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2910" y="1572" />
+              <mxPoint x="2910" y="1286.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_19_mid_lbl" connectable="0" parent="rel_19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="assigned to ▸" vertex="1">
+          <mxGeometry relative="1" x="-0.76947" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_20" edge="1" parent="1" source="T_EXEC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" target="T_VTM" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_20_mid_lbl" connectable="0" parent="rel_20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="executes ▴" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_21" edge="1" parent="1" source="T_EXEC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=1.0;exitY=0.36;exitDx=0;exitDy=0;entryX=0.1;entryY=1.0;entryDx=0;entryDy=0;" target="T_RES" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2435" y="1929.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_21_mid_lbl" connectable="0" parent="rel_21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="executed by ▴" vertex="1">
+          <mxGeometry relative="1" x="0.08218" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_22" edge="1" parent="1" source="T_MEAS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" target="T_MET" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="2292" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_22_mid_lbl" connectable="0" parent="rel_22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="records metric ▴" vertex="1">
+          <mxGeometry relative="1" x="0.49918" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_23" edge="1" parent="1" source="T_MEAS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.36;entryDx=0;entryDy=0;" target="T_EXEC" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1520" y="2292" />
+              <mxPoint x="1520" y="1929.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_23_mid_lbl" connectable="0" parent="rel_23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="from exec ▴" vertex="1">
+          <mxGeometry relative="1" x="-0.09651" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_24" edge="1" parent="1" source="T_EXEQ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5164;entryDx=0;entryDy=0;" target="T_EQ" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_24_mid_lbl" connectable="0" parent="rel_24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ uses equip" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_25" edge="1" parent="1" source="T_EXEQ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.74;entryDx=0;entryDy=0;" target="T_EXEC" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1640" y="2543" />
+              <mxPoint x="1640" y="2003.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_25_mid_lbl" connectable="0" parent="rel_25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="used in exec ▴" vertex="1">
+          <mxGeometry relative="1" x="0.17288" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_26" edge="1" parent="1" source="T_REVE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" target="T_EXEC" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_26_mid_lbl" connectable="0" parent="rel_26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="cites exec ▴" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_27" edge="1" parent="1" source="T_REVE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.72;entryDx=0;entryDy=0;" target="T_REV" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2360" y="2323" />
+              <mxPoint x="2360" y="2246.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_27_mid_lbl" connectable="0" parent="rel_27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="supports ▸" vertex="1">
+          <mxGeometry relative="1" x="0.7166" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_28" edge="1" parent="1" source="T_REV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.72;exitY=0.0;exitDx=0;exitDy=0;entryX=0.2;entryY=1.0;entryDx=0;entryDy=0;" target="T_SVER" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3126.4" y="1440" />
+              <mxPoint x="3110" y="1440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_28_mid_lbl" connectable="0" parent="rel_28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="reviews ▴" vertex="1">
+          <mxGeometry relative="1" x="-0.30205" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_29" edge="1" parent="1" source="T_REV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.0;exitY=0.28;exitDx=0;exitDy=0;entryX=0.26;entryY=1.0;entryDx=0;entryDy=0;" target="T_RES" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2491" y="2169.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_29_mid_lbl" connectable="0" parent="rel_29" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="reviewed by ▴" vertex="1">
+          <mxGeometry relative="1" x="0.29267" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_30" edge="1" parent="1" source="T_ISS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.22;exitY=0.0;exitDx=0;exitDy=0;entryX=0.52;entryY=1.0;entryDx=0;entryDy=0;" target="T_SVER" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3616.8" y="1780" />
+              <mxPoint x="3222" y="1780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_30_mid_lbl" connectable="0" parent="rel_30" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="reported version ▴" vertex="1">
+          <mxGeometry relative="1" x="0.52805" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_31" edge="1" parent="1" source="T_ISS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.58;exitY=0.0;exitDx=0;exitDy=0;entryX=0.85;entryY=1.0;entryDx=0;entryDy=0;" target="T_SVER" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3775.2" y="1690" />
+              <mxPoint x="3337.5" y="1690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_31_mid_lbl" connectable="0" parent="rel_31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="fix version ▴" vertex="1">
+          <mxGeometry relative="1" x="0.61461" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_32" edge="1" parent="1" source="T_ISS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.18;exitY=1.0;exitDx=0;exitDy=0;entryX=1.0;entryY=0.82;entryDx=0;entryDy=0;" target="T_EXEC" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3599.2" y="2580" />
+              <mxPoint x="2290" y="2580" />
+              <mxPoint x="2290" y="2019.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_32_mid_lbl" connectable="0" parent="rel_32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ related exec" vertex="1">
+          <mxGeometry relative="1" x="-0.16476" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_33" edge="1" parent="1" source="T_ISS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.48;exitY=1.0;exitDx=0;exitDy=0;entryX=0.42;entryY=1.0;entryDx=0;entryDy=0;" target="T_RES" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3731.2" y="2410" />
+              <mxPoint x="2547" y="2410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_33_mid_lbl" connectable="0" parent="rel_33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ reported by" vertex="1">
+          <mxGeometry relative="1" x="-0.56613" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_34" edge="1" parent="1" source="T_ISS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;strokeColor=#334155;strokeWidth=1.5;exitX=0.76;exitY=1.0;exitDx=0;exitDy=0;entryX=0.58;entryY=1.0;entryDx=0;entryDy=0;" target="T_RES" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3854.4" y="2490" />
+              <mxPoint x="2603" y="2490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_34_mid_lbl" connectable="0" parent="rel_34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=10;fontStyle=0;fontColor=#334155;labelBackgroundColor=#ffffff;" value="◂ closed by" vertex="1">
+          <mxGeometry relative="1" x="-0.52982" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
